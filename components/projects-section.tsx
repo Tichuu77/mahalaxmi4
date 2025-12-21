@@ -18,22 +18,22 @@ const projects: {
   upcoming: Project[]
 } = {
   ongoing: [
-    {
-      id: 2,
-      title: "Mahalaxmi Nagar-31",
-      image: "/ongoingProject8.webp",
-      description: `This Project Ready to Move and Fully Residential Layout Are Located Besa-Pipla Road Opposite Zudio, Croma on Prime Location and upto 90% Bank Finance Available.`,
-      location: `MOUZA - PIPLA`,
-      status: "ongoing"
-    },
-    {
-      id: 3,
-      title: "Mahalaxmi Nagar-39",
-      image: "/ongoingProject5.webp",
-      description: `Katol Road Mahalaxmi  Infra Launched Project Mahalaxmi Nagar-39 This Project Located Fetri (Chicholi) New Outer Ring Road Touch Layout.`,
-      location: `MOUZA - CHICHOLI`,
-      status: "ongoing"
-    },
+    // {
+    //   id: 2,
+    //   title: "Mahalaxmi Nagar-31",
+    //   image: "/ongoingProject8.webp",
+    //   description: `This Project Ready to Move and Fully Residential Layout Are Located Besa-Pipla Road Opposite Zudio, Croma on Prime Location and upto 90% Bank Finance Available.`,
+    //   location: `MOUZA - PIPLA`,
+    //   status: "ongoing"
+    // },
+    // {
+    //   id: 3,
+    //   title: "Mahalaxmi Nagar-39",
+    //   image: "/ongoingProject5.webp",
+    //   description: `Katol Road Mahalaxmi  Infra Launched Project Mahalaxmi Nagar-39 This Project Located Fetri (Chicholi) New Outer Ring Road Touch Layout.`,
+    //   location: `MOUZA - CHICHOLI`,
+    //   status: "ongoing"
+    // },
     {
       id: 4,
       title: "Mahalaxmi Nagar-41",
@@ -70,67 +70,67 @@ Location - The Project is Situated in Mouza - Sumthana Behind Godrej Properties 
       location: `MOUZA - SHANKARPUR`,
       status: "ongoing"
     },
-    {
-      id: 11,
-      title: "Mahalaxmi Nagar - 47",
-      image: "/ongoingProject12.jpg",
-      description: `Mahalaxmi  Infra New Project Launch In Koradi Road,(Nanda) This Project Located are Behind Haldiram,AM Cinema,Rokde Jwellers & Naivedyam Hotel
-This Project Fully NMRDA & RL Residential Plotted Project With upto 90% Bank Finance Available.`,
-      location: `MOUZA - KORADI ROAD HALDIRAM & AM CINEMA BACKSIDE`,
-      status: "ongoing"
-    },
+//     {
+//       id: 11,
+//       title: "Mahalaxmi Nagar - 47",
+//       image: "/ongoingProject12.jpg",
+//       description: `Mahalaxmi  Infra New Project Launch In Koradi Road,(Nanda) This Project Located are Behind Haldiram,AM Cinema,Rokde Jwellers & Naivedyam Hotel
+// This Project Fully NMRDA & RL Residential Plotted Project With upto 90% Bank Finance Available.`,
+//       location: `MOUZA - KORADI ROAD HALDIRAM & AM CINEMA BACKSIDE`,
+//       status: "ongoing"
+//     },
   ],
   completed: [
-    {
-      id: 12,
-      title: "Mahalaxmi Nagar - 37",
-      image: "/completedProject1.webp",
-      description: `Mahalaxmi  Infra launched the project Mahalaxmi Nagar 37. The layout is NIT / NMRDA sanctioned with RL. Bank finance is available 75% to 80% from any nationalized bank.`,
-      location: `MOUZA - KOTEWADA`,
-      status: "completed"
-    },
-    {
-      id: 13,
-      title: "Mahalaxmi Nagar - 35",
-      image: "/completedProject2.webp",
-      description: `Mahalaxmi  Infra launched the project Mahalaxmi Nagar 35. The layout is NIT / NMRDA sanctioned with RL. Bank finance is available 75% to 80% from any nationalized bank.`,
-      location: `MOUZA - KOTEWADA`,
-      status: "completed"
-    },
-    {
-      id: 14,
-      title: "Mahalaxmi Nagar - 34",
-      image: "/completedProject3.webp",
-      description: `Mahalaxmi  Infra launched the project Mahalaxmi Nagar 34. The layout is NIT / NMRDA sanctioned with RL. Bank finance is available 75% to 80% from any nationalized bank.`,
-      location: `MOUZA - BAHADURA`,
-      status: "completed"
-    },
+    // {
+    //   id: 12,
+    //   title: "Mahalaxmi Nagar - 37",
+    //   image: "/completedProject1.webp",
+    //   description: `Mahalaxmi  Infra launched the project Mahalaxmi Nagar 37. The layout is NIT / NMRDA sanctioned with RL. Bank finance is available 75% to 80% from any nationalized bank.`,
+    //   location: `MOUZA - KOTEWADA`,
+    //   status: "completed"
+    // },
+    // {
+    //   id: 13,
+    //   title: "Mahalaxmi Nagar - 35",
+    //   image: "/completedProject2.webp",
+    //   description: `Mahalaxmi  Infra launched the project Mahalaxmi Nagar 35. The layout is NIT / NMRDA sanctioned with RL. Bank finance is available 75% to 80% from any nationalized bank.`,
+    //   location: `MOUZA - KOTEWADA`,
+    //   status: "completed"
+    // },
+    // {
+    //   id: 14,
+    //   title: "Mahalaxmi Nagar - 34",
+    //   image: "/completedProject3.webp",
+    //   description: `Mahalaxmi  Infra launched the project Mahalaxmi Nagar 34. The layout is NIT / NMRDA sanctioned with RL. Bank finance is available 75% to 80% from any nationalized bank.`,
+    //   location: `MOUZA - BAHADURA`,
+    //   status: "completed"
+    // },
   ],
   upcoming: [
-    {
-      id: 15,
-      title: "Mahalaxmi Nagar - 48",
-      image: "/plotDef.avif",
-      description: ``,
-      location: ``,
-      status: "upcoming"
-    },
-    {
-      id: 16,
-      title: "Mahalaxmi Nagar - 49",
-      image: "/plotDef.avif",
-      description: ``,
-      location: ``,
-      status: "upcoming"
-    },
-    {
-      id: 17,
-      title: "Mahalaxmi Nagar - 50",
-      image: "/plotDef.avif",
-      description: ``,
-      location: ``,
-      status: "upcoming"
-    },
+    // {
+    //   id: 15,
+    //   title: "Mahalaxmi Nagar - 48",
+    //   image: "/plotDef.avif",
+    //   description: ``,
+    //   location: ``,
+    //   status: "upcoming"
+    // },
+    // {
+    //   id: 16,
+    //   title: "Mahalaxmi Nagar - 49",
+    //   image: "/plotDef.avif",
+    //   description: ``,
+    //   location: ``,
+    //   status: "upcoming"
+    // },
+    // {
+    //   id: 17,
+    //   title: "Mahalaxmi Nagar - 50",
+    //   image: "/plotDef.avif",
+    //   description: ``,
+    //   location: ``,
+    //   status: "upcoming"
+    // },
   ]
 }
 
