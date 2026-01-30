@@ -78,7 +78,7 @@ export function WhyChooseUsSection() {
             <div>
               <h3 className="text-xl sm:text-2xl font-bold text-primary mb-3 sm:mb-4">Proven Track Record</h3>
               <ul className="space-y-2.5 sm:space-y-3">
-                {["10+ years industry experience", "500+ satisfied clients", "Industry-leading satisfaction rate"].map(
+                {["13+ years industry experience", "17000+ satisfied clients", "Industry-leading satisfaction rate"].map(
                   (benefit) => (
                     <li key={benefit} className="flex items-start gap-3">
                       <Check size={20} className="text-primary hover:cursor-pointer flex-shrink-0 mt-0.5" />

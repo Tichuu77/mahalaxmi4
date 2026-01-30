@@ -70,6 +70,14 @@ Location - The Project is Situated in Mouza - Sumthana Behind Godrej Properties 
       location: `MOUZA - SHANKARPUR`,
       status: "ongoing"
     },
+     {
+      id: 8,
+      title: "Tattva Apas",
+      image: "/tatavaapas.webp",
+      description: `Tattva Apas, by VCMI Constructions LLP, offers contemporary living with 100 + meticulously crafted apartments. Featuring amenities like landscaped gardens, play areas, and fitness centers, it fosters a vibrant social atmosphere. Seamlessly integrated with surroundings, the complex includes a sprawling public green space spanning 50,000 sq. ft. Emphasizing superior construction and modern aesthetics, Tattva Apas ensures a premium standard of living, ideal for convenience and community. It's more than just a residence; it's a sanctuary where residents thrive amidst modern comforts.`,
+      location: `MOUZA - BELTARODI`,
+      status: "ongoing"
+    },
 //     {
 //       id: 11,
 //       title: "Mahalaxmi Nagar - 47",
