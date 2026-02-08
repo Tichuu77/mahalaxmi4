@@ -145,7 +145,7 @@ export default function HeroSection() {
           <div className="bg-black/30 backdrop-blur-sm border border-white/20 rounded-xl p-4 shadow-xl">
             <div className="grid grid-cols-3 gap-3 text-center">
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-tcol mb-1">67+</div>
+                <div className="text-xl sm:text-2xl font-bold text-tcol mb-1">70+</div>
                 <div className="text-xs text-primary/90">Projects</div>
               </div>
               <div>
