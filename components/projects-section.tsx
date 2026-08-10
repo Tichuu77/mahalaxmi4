@@ -35,21 +35,28 @@ const projects: {
     //   status: "ongoing"
     // },
     {
-      id: 4,
-      title: "Mahalaxmi Nagar-41",
-      image: "/ongoingProject3.webp",
-      description: `Located Near Samruddhi Mahamarg on South Nagpur Premium Layout Mahalaxmi Nagar-41 This Premium Luxury Club House & Swimming Pool NMRDA & RL Project Aminities and Easy Bank Finance Available upto 90% 
-A Prime Location in Nagpur for Smart Investment.`,
-      location: `MOUZA - GOMGAON`,
+      id: 9,
+      title: "Mahalaxmi Nagar - 51",
+      image: "/project_M-51.png",
+      description: `Premium residential layout at Sondapar, MIHAN. Located near AIIMS and NCI with direct touch to the Outer Ring Road. Approved layout with top-class amenities.`,
+      location: `MOUZA - SONDAPAR (NEAR AIIMS)`,
       status: "ongoing"
     },
     {
-      id: 5,
-      title: "Mahalaxmi Nagar - 42",
-      image: "/ongoingProject2.webp",
-      description: `Mahalaxmi Nagar – 42, near Jamtha on Wardha Road, offers well-connected plots perfect for homes or businesses. Approved by NMRDA and equipped with RL, this project comes with excellent amenities and easy bank finance options.
-Best for investment to buy plots in Nagpur.`,
-      location: `MOUZA - JAMTHA`,
+      id: 8,
+      title: "Tattva Apas",
+      image: "/tatavaapas.webp",
+      description: `Tattva Apas, by VCMI Constructions LLP, offers contemporary living with 100 + meticulously crafted apartments. Featuring amenities like landscaped gardens, play areas, and fitness centers, it fosters a vibrant social atmosphere. Seamlessly integrated with surroundings, the complex includes a sprawling public green space spanning 50,000 sq. ft. Emphasizing superior construction and modern aesthetics, Tattva Apas ensures a premium standard of living, ideal for convenience and community. It's more than just a residence; it's a sanctuary where residents thrive amidst modern comforts.`,
+      location: `MOUZA - BELTARODI`,
+      status: "ongoing"
+    },
+    {
+      id: 7,
+      title: "Mahalaxmi Nagar - 45",
+      image: "/ongoingProject11.webp",
+      description: `Mahalaxmi Nagar-45 is a Premium Residential Plotted Development Project Located South Nagpur Near Samruddhi Mahamarg
+Location - The Project is Situated in Mouza - Sumthana Behind Godrej Properties Close to D- Mart Connectivity - The Location Offers Excellent Connectivity to Major City Hubs, Including Nagpur Airport, AIIMS, IIM, TCS, INFOSYS,TECH MAHINDRA, Patanjali as soon as Mihan.`,
+      location: `MOUZA - SHANKARPUR`,
       status: "ongoing"
     },
     {
@@ -62,20 +69,21 @@ An Affordable Price & Fully Developed NMRDA & RL upto 90% Bank Finance Available
       status: "ongoing"
     },
     {
-      id: 7,
-      title: "Mahalaxmi Nagar - 45",
-      image: "/ongoingProject11.webp",
-      description: `Mahalaxmi Nagar-45 is a Premium Residential Plotted Development Project Located South Nagpur Near Samruddhi Mahamarg
-Location - The Project is Situated in Mouza - Sumthana Behind Godrej Properties Close to D- Mart Connectivity - The Location Offers Excellent Connectivity to Major City Hubs, Including Nagpur Airport, AIIMS, IIM, TCS, INFOSYS,TECH MAHINDRA, Patanjali as soon as Mihan.`,
-      location: `MOUZA - SHANKARPUR`,
+      id: 5,
+      title: "Mahalaxmi Nagar - 42",
+      image: "/ongoingProject2.webp",
+      description: `Mahalaxmi Nagar – 42, near Jamtha on Wardha Road, offers well-connected plots perfect for homes or businesses. Approved by NMRDA and equipped with RL, this project comes with excellent amenities and easy bank finance options.
+Best for investment to buy plots in Nagpur.`,
+      location: `MOUZA - JAMTHA`,
       status: "ongoing"
     },
-     {
-      id: 8,
-      title: "Tattva Apas",
-      image: "/tatavaapas.webp",
-      description: `Tattva Apas, by VCMI Constructions LLP, offers contemporary living with 100 + meticulously crafted apartments. Featuring amenities like landscaped gardens, play areas, and fitness centers, it fosters a vibrant social atmosphere. Seamlessly integrated with surroundings, the complex includes a sprawling public green space spanning 50,000 sq. ft. Emphasizing superior construction and modern aesthetics, Tattva Apas ensures a premium standard of living, ideal for convenience and community. It's more than just a residence; it's a sanctuary where residents thrive amidst modern comforts.`,
-      location: `MOUZA - BELTARODI`,
+    {
+      id: 4,
+      title: "Mahalaxmi Nagar-41",
+      image: "/ongoingProject3.webp",
+      description: `Located Near Samruddhi Mahamarg on South Nagpur Premium Layout Mahalaxmi Nagar-41 This Premium Luxury Club House & Swimming Pool NMRDA & RL Project Aminities and Easy Bank Finance Available upto 90% 
+A Prime Location in Nagpur for Smart Investment.`,
+      location: `MOUZA - GOMGAON`,
       status: "ongoing"
     },
 //     {
@@ -131,14 +139,14 @@ Location - The Project is Situated in Mouza - Sumthana Behind Godrej Properties 
     //   location: ``,
     //   status: "upcoming"
     // },
-    // {
-    //   id: 17,
-    //   title: "Mahalaxmi Nagar - 50",
-    //   image: "/plotDef.avif",
-    //   description: ``,
-    //   location: ``,
-    //   status: "upcoming"
-    // },
+    {
+      id: 17,
+      title: "Mahalaxmi Nagar - 50",
+      image: "/project_M-50.webp",
+      description: `Upcoming premium project located at Mouza - Shivmadka, touching the Samruddhi Mahamarg Circle. Great location with huge appreciation potential.`,
+      location: `MOUZA - SHIVMADKA`,
+      status: "upcoming"
+    },
   ]
 }
 
