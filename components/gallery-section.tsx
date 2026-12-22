@@ -74,47 +74,52 @@ export function GallerySection() {
         <div className="text-center max-w-2xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9862b]/15 text-[#a86a1a] text-xs font-bold uppercase tracking-wider mb-2">
             <Sparkles size={12} className="text-[#C9862b]" />
-            VISUAL SHOWCASE
+            VISUAL TOUR
           </div>
           <h2
             className="text-2xl sm:text-4xl font-extrabold text-[#1e3831] leading-tight mb-2"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
-            Mahalaxmi Nagar 51 <span style={{ color: "#C9862b" }}>Gallery</span>
+            Township <span style={{ color: "#C9862b" }}>Gallery</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600">
-            A visual tour through Nagpur’s premier 78-acre low-density gated enclave.
+            Take a visual walk through Mahalaxmi Nagar 51 Anaya infrastructure and actual on-ground amenities.
           </p>
         </div>
 
-        {/* Clean Responsive Image Grid */}
+        {/* 6 Image Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {galleryItems.map((item) => (
             <div
               key={item.id}
               onClick={() => handleOpen(item.id)}
-              className="group cursor-pointer rounded-2xl overflow-hidden bg-stone-900 border border-stone-200 shadow-sm hover:shadow-xl transition-all duration-300 relative h-60 sm:h-72"
+              className="group relative rounded-2xl overflow-hidden bg-stone-900 border border-stone-200 cursor-pointer shadow-xs hover:shadow-xl transition-all duration-300"
             >
-              <img
-                src={item.src}
-                alt={item.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
+              <div className="relative h-60 sm:h-64 overflow-hidden">
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 
-              <div className="absolute top-3.5 left-3.5 bg-black/60 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-white/20">
-                {item.category}
-              </div>
+                {/* Tag */}
+                <div className="absolute top-3 left-3 bg-[#1e3831]/90 backdrop-blur-xs text-[#C9862b] text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                  {item.category}
+                </div>
 
-              <div className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/50 backdrop-blur-xs flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                <Maximize2 size={13} />
-              </div>
+                {/* Enlarge Icon */}
+                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Maximize2 size={14} />
+                </div>
 
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
-                <h3 className="text-sm sm:text-base font-bold leading-snug drop-shadow-xs">
-                  {item.title}
-                </h3>
+                {/* Bottom title */}
+                <div className="absolute bottom-3 left-3 right-3 text-white">
+                  <h3 className="text-sm font-bold leading-snug drop-shadow-xs">
+                    {item.title}
+                  </h3>
+                </div>
               </div>
             </div>
           ))}
@@ -122,56 +127,54 @@ export function GallerySection() {
 
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Fullscreen Lightbox Modal */}
       {activeItem && (
         <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 select-none"
           onClick={handleClose}
         >
+          {/* Close */}
+          <button
+            onClick={handleClose}
+            className="absolute top-4 right-4 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 cursor-pointer"
+            aria-label="Close Gallery"
+          >
+            <X size={22} />
+          </button>
+
+          {/* Prev */}
+          <button
+            onClick={(e) => { e.stopPropagation(); handlePrev() }}
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 cursor-pointer"
+            aria-label="Previous Image"
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          {/* Next */}
+          <button
+            onClick={(e) => { e.stopPropagation(); handleNext() }}
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-2.5 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-10 cursor-pointer"
+            aria-label="Next Image"
+          >
+            <ChevronRight size={24} />
+          </button>
+
+          {/* Image & Caption */}
           <div
-            className="relative max-w-4xl w-full bg-[#1e3831] rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+            className="relative max-w-4xl max-h-[85vh] flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between p-3.5 px-5 border-b border-white/10 text-white">
-              <span className="text-xs font-bold text-[#C9862b] uppercase tracking-wider">
-                {activeItem.category} · Mahalaxmi Nagar 51 Anaya
+            <img
+              src={activeItem.src}
+              alt={activeItem.title}
+              className="max-h-[75vh] w-auto object-contain rounded-xl shadow-2xl"
+            />
+            <div className="mt-3 text-center text-white">
+              <span className="text-[10px] font-bold text-[#C9862b] uppercase tracking-wider">
+                {activeItem.category} · {galleryItems.findIndex(i => i.id === activeItem.id) + 1} of {TOTAL}
               </span>
-              <button
-                onClick={handleClose}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            {/* Photo Container */}
-            <div className="relative max-h-[70vh] flex items-center justify-center bg-black/50 overflow-hidden">
-              <img
-                src={activeItem.src}
-                alt={activeItem.title}
-                className="w-full h-auto max-h-[70vh] object-contain"
-              />
-
-              <button
-                onClick={handlePrev}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-[#C9862b] text-white flex items-center justify-center backdrop-blur-xs transition-colors cursor-pointer"
-                aria-label="Previous"
-              >
-                <ChevronLeft size={20} />
-              </button>
-              <button
-                onClick={handleNext}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-[#C9862b] text-white flex items-center justify-center backdrop-blur-xs transition-colors cursor-pointer"
-                aria-label="Next"
-              >
-                <ChevronRight size={20} />
-              </button>
-            </div>
-
-            {/* Caption */}
-            <div className="p-4 px-5 bg-[#172c27] text-white">
-              <h4 className="text-sm sm:text-base font-bold">{activeItem.title}</h4>
+              <p className="text-sm font-semibold mt-0.5">{activeItem.title}</p>
             </div>
           </div>
         </div>

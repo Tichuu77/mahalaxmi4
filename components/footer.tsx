@@ -8,14 +8,14 @@ const navLinks = [
   { href: "#projects",       label: "Plot Layouts"      },
   { href: "#amenities",      label: "30+ Amenities"     },
   { href: "#location",       label: "Location & Transit"},
-  { href: "#other-projects", label: "Other Projects"    },
+  { href: "#other-projects", label: "Ongoing Projects"  },
 ]
 
 const resourceLinks = [
   { href: "#gallery",      label: "Township Gallery" },
   { href: "#why-choose-us",label: "Why Invest"       },
   { href: "#faq",          label: "Township FAQs"    },
-  { href: "#contact",      label: "Contact Desk"     },
+  { href: "#contact",      label: "Contact Executive"},
 ]
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -119,37 +119,44 @@ export const Footer = memo(function Footer() {
                 <span className="leading-snug">Nagpur, Maharashtra 441106</span>
               </li>
             </ul>
+
+            <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/10">
+              <a
+                href="https://www.facebook.com/share/18PdfPMute/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C9862b] flex items-center justify-center text-white transition-colors"
+                aria-label="Facebook Page"
+              >
+                <Facebook size={14} />
+              </a>
+              <a
+                href="https://www.instagram.com/mahalaxmiinfra_ak"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#C9862b] flex items-center justify-center text-white transition-colors"
+                aria-label="Instagram Page"
+              >
+                <Instagram size={14} />
+              </a>
+            </div>
           </div>
 
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-6 border-t border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400">
-          <p>© {CURRENT_YEAR} Mahalaxmi Infra. Mahalaxmi Nagar 51 (Anaya). All rights reserved.</p>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://www.facebook.com/share/18PdfPMute/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"
-              aria-label="Facebook"
-            >
-              <Facebook size={14} />
-            </a>
-            <a
-              href="https://www.instagram.com/mahalaxmiinfra_ak"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"
-              aria-label="Instagram"
-            >
-              <Instagram size={14} />
-            </a>
-          </div>
+        {/* Bottom Disclaimer */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-stone-300 text-center sm:text-left">
+          <p>
+            &copy; {CURRENT_YEAR} Mahalaxmi Infra. All rights reserved. MahaRERA PP1190002602003.
+          </p>
+          <p className="text-stone-300">
+            Mouza Sumthana, Touching Samruddhi Mahamarg Corridor, Nagpur.
+          </p>
         </div>
 
       </div>
     </footer>
   )
 })
+
 Footer.displayName = "Footer"

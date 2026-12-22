@@ -54,7 +54,7 @@ export function AmenitiesSection() {
             Over 30+ Curated <span style={{ color: "#C9862b" }}>Lifestyle</span> Amenities
           </h2>
           <p className="text-xs sm:text-sm text-stone-600">
-            Thoughtfully planned for active recreation, children's safety, and resort-style relaxation.
+            Thoughtfully planned for active recreation, children&apos;s safety, and resort-style relaxation.
           </p>
         </div>
 

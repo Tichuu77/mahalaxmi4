@@ -1,6 +1,6 @@
 "use client"
 
-import { Star, Sparkles } from "lucide-react"
+import { Star, Sparkles, Quote } from "lucide-react"
 
 const testimonials = [
   {
@@ -58,23 +58,22 @@ export function TestimonialsSection() {
                     <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed mb-4 italic">
-                  "{t.content}"
+                <Quote size={20} className="text-[#C9862b]/30 mb-2" />
+                <p className="text-xs sm:text-sm text-stone-700 italic leading-relaxed mb-6">
+                  &ldquo;{t.content}&rdquo;
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 pt-3 border-t border-stone-200/60">
+              <div className="flex items-center gap-3 pt-4 border-t border-stone-200/60">
                 <img
                   src={t.image}
                   alt={t.name}
-                  className="w-10 h-10 rounded-full object-cover border border-stone-300"
+                  className="w-10 h-10 rounded-full object-cover border border-stone-200"
                   loading="lazy"
                 />
                 <div>
-                  <h4 className="font-bold text-xs sm:text-sm text-stone-900 leading-tight">
-                    {t.name}
-                  </h4>
-                  <span className="text-[11px] text-stone-500">{t.location}</span>
+                  <h4 className="text-xs font-bold text-[#1e3831]">{t.name}</h4>
+                  <p className="text-[10px] text-stone-500 font-medium">{t.location} · Verified Buyer</p>
                 </div>
               </div>
             </div>

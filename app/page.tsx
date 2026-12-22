@@ -26,10 +26,10 @@ export default function Home() {
       <Navigation />
       <HeroSection />
       <AboutSection />
+      <Locations />
       <AmenitiesSection />
       <ProjectsSection />
       <GallerySection />
-      <Locations />
       <WhyChooseUsSection />
       <UserGuideSection />
       <TestimonialsSection />

@@ -21,10 +21,10 @@ export function ContactPopup() {
       const submitted = localStorage.getItem("formSubmitted")
 
       if (!hideOnce && !submitted) {
-        // Smooth entrance on page load
+        // Smooth 600ms entrance on page load
         const timer = setTimeout(() => {
           setIsOpen(true)
-        }, 800)
+        }, 600)
         return () => clearTimeout(timer)
       }
     }
@@ -72,17 +72,16 @@ export function ContactPopup() {
           phone: phone10,
           plotCategory,
           subject: `New Inquiry: Mahalaxmi Nagar 51 (${plotCategory}) - Quick Popup`,
-          message: `Project: Mahalaxmi Nagar 51 (Anaya Township)\nName: ${trimmedName}\nMobile: ${phone10}\nInterested Plot: ${plotCategory}\nLead Type: First-Time Website Popup`,
+          message: `Project: Mahalaxmi Nagar 51 (Anaya Township)\nName: ${trimmedName}\nMobile: ${phone10}\nInterested Plot: ${plotCategory}\nSource: Auto Interactive Popup\nAssigned Desk: Pankaj Takote (+91 9112086429)`,
         }),
       })
 
+      recordSubmittedPhone(phone10)
       if (typeof window !== "undefined") {
-        sessionStorage.setItem("hideContactPopupOnce", "true")
         localStorage.setItem("formSubmitted", "true")
-        localStorage.setItem("formSubmittedAt", String(Date.now()))
-        recordSubmittedPhone(phone10)
+        localStorage.setItem("formSubmittedAt", Date.now().toString())
+        sessionStorage.setItem("hideContactPopupOnce", "true")
       }
-
       setIsOpen(false)
       router.push("/thank-you")
     } catch {
@@ -101,167 +100,141 @@ export function ContactPopup() {
   if (!isOpen) return null
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-sm animate-in fade-in duration-200"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) handleClose()
-      }}
-    >
-      <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden transform transition-all animate-in zoom-in-95 duration-200">
-        
-        {/* Close Button */}
-        <button
-          onClick={handleClose}
-          type="button"
-          aria-label="Close dialog"
-          className="absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md transition-all active:scale-95"
-        >
-          <X size={18} />
-        </button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-300">
+      <div className="relative w-full max-w-md bg-white rounded-3xl overflow-hidden shadow-2xl border border-stone-100">
 
-        {/* Modal Top Header */}
-        <div className="bg-[#1e3831] text-white p-5 sm:p-6 pb-6 relative overflow-hidden">
-          <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#C9862b]/20 rounded-full blur-2xl pointer-events-none" />
-          
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C9862b]/20 text-[#f5caa0] text-[10px] font-bold uppercase tracking-wider mb-2">
+        {/* Top Graphic Header */}
+        <div className="relative bg-[#1e3831] text-white p-6 pb-7">
+          {/* Close button */}
+          <button
+            onClick={handleClose}
+            className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer"
+            aria-label="Close dialog"
+          >
+            <X size={16} />
+          </button>
+
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#C9862b]/20 text-[#f5caa0] text-[10px] font-bold uppercase tracking-wider mb-2 border border-[#C9862b]/30">
             <Sparkles size={11} className="text-[#C9862b]" />
-            MAHARERA PP1190002602003 · NMRDA
+            LIMITED TOWNSHIP RELEASE
           </div>
 
-          <h3
-            className="text-xl sm:text-2xl font-extrabold leading-tight"
-            style={{ fontFamily: "'Poppins', sans-serif" }}
-          >
-            Mahalaxmi Nagar 51 <span className="text-[#C9862b]">Anaya</span>
+          <h3 className="text-xl font-extrabold text-white leading-tight mb-1" style={{ fontFamily: "'Poppins', sans-serif" }}>
+            Get Instant Pricing &amp; <span style={{ color: "#C9862b" }}>Layout PDF</span>
           </h3>
 
-          <p className="text-xs text-stone-200 mt-1">
-            Get instant plot price sheet, layout map &amp; VIP site visit pickup across Nagpur.
+          <p className="text-xs text-stone-200/90 leading-relaxed">
+            Mahalaxmi Nagar 51 (Anaya) · 78-Acre Township at Mouza Sumthana on Samruddhi Corridor.
           </p>
-
-          <div className="flex items-center gap-3 mt-3 text-[11px] text-stone-300">
-            <span className="flex items-center gap-1">
-              <ShieldCheck size={13} className="text-[#C9862b]" />
-              Clear RL Title
-            </span>
-            <span className="text-white/40">•</span>
-            <span className="flex items-center gap-1">
-              <CheckCircle2 size={13} className="text-[#C9862b]" />
-              Up to 90% Loan
-            </span>
-          </div>
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-3.5 bg-white">
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          {/* Full Name */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
-              Your Full Name <span className="text-red-500">*</span>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1">
+              Your Full Name *
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
-                <User size={15} />
-              </div>
+              <User size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
               <input
                 type="text"
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value)
-                  if (errorMsg) setErrorMsg("")
-                }}
                 required
-                placeholder="e.g. Rahul Sharma"
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-stone-900 text-sm focus:border-[#C9862b] focus:bg-white focus:outline-none transition-all placeholder:text-stone-400"
+                placeholder="e.g. Anand Deshmukh"
+                value={name}
+                onChange={(e) => { setName(e.target.value); if (errorMsg) setErrorMsg("") }}
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all text-stone-900 bg-stone-50/50"
               />
             </div>
           </div>
 
+          {/* Mobile Number */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
-              Mobile Number <span className="text-red-500">*</span>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1">
+              10-Digit Mobile Number *
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
-                <Phone size={15} />
-              </div>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500">
+                +91
+              </span>
               <input
                 type="tel"
-                value={mobile}
-                onChange={handleMobileChange}
                 required
                 maxLength={10}
-                placeholder="10-digit mobile number"
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-stone-900 text-sm focus:border-[#C9862b] focus:bg-white focus:outline-none transition-all placeholder:text-stone-400"
+                placeholder="98765 43210"
+                value={mobile}
+                onChange={handleMobileChange}
+                className="w-full pl-12 pr-4 py-2.5 rounded-xl border border-stone-200 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all text-stone-900 bg-stone-50/50"
               />
             </div>
           </div>
 
+          {/* Plot Category */}
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700 mb-1">
-              Plot Collection Interested
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1">
+              Plot Size Requirement
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-stone-400">
-                <Home size={15} />
-              </div>
+              <Home size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
               <select
                 value={plotCategory}
                 onChange={(e) => setPlotCategory(e.target.value)}
-                className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-stone-900 text-xs sm:text-sm focus:border-[#C9862b] focus:bg-white focus:outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all text-stone-900 bg-stone-50/50"
               >
                 <option value="Executive Villa Plot (1,130 – 1,500 Sq.Ft)">
-                  Executive Villa Plot (1,130 – 1,500 Sq.Ft)
+                  Executive Villa (1,130 – 1,500 Sq.Ft)
                 </option>
                 <option value="Premium Boulevard Plot (1,800 – 2,500 Sq.Ft)">
-                  Premium Boulevard Plot (1,800 – 2,500 Sq.Ft)
+                  Premium Boulevard (1,800 – 2,500 Sq.Ft)
                 </option>
                 <option value="Clubhouse Enclave Plot (1,500 – 2,200 Sq.Ft)">
-                  Clubhouse Enclave Plot (1,500 – 2,200 Sq.Ft)
+                  Clubhouse Enclave (1,500 – 2,200 Sq.Ft)
                 </option>
                 <option value="Royal Estate Corner Plot (3,000 – 5,000 Sq.Ft)">
-                  Royal Estate Corner Plot (3,000 – 5,000 Sq.Ft)
-                </option>
-                <option value="Schedule Free VIP Site Visit">
-                  Schedule Free VIP Site Visit
+                  Royal Estate (3,000 – 5,000 Sq.Ft)
                 </option>
               </select>
             </div>
           </div>
 
+          {/* Error Message */}
           {errorMsg && (
-            <p className="text-xs text-red-600 bg-red-50 p-2 rounded-lg border border-red-200">
+            <div className="p-2.5 rounded-xl bg-red-50 text-red-600 text-xs font-medium">
               {errorMsg}
-            </p>
+            </div>
           )}
 
+          {/* Submit */}
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 px-4 rounded-xl text-white font-bold text-xs sm:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+            className="w-full py-3 rounded-xl text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
             style={{
-              background: "linear-gradient(135deg, #1e3831 0%, #2b5046 100%)",
+              background: "linear-gradient(135deg, #C9862b 0%, #a86a1a 100%)",
+              fontFamily: "'Poppins', sans-serif",
             }}
           >
             {isSubmitting ? (
-              <span>Submitting Details…</span>
+              <span>Sending Details...</span>
             ) : (
               <>
-                <span>Get Instant Layout &amp; Pricing</span>
-                <ArrowRight size={15} className="text-[#C9862b]" />
+                <span>Get Instant Price Sheet</span>
+                <ArrowRight size={14} />
               </>
             )}
           </button>
 
-          <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-stone-500 text-center">
-            <span>Or call sales desk directly:</span>
-            <a
-              href="tel:+919112086429"
-              className="font-bold text-[#1e3831] hover:text-[#C9862b] transition-colors"
-            >
-              +91 9112086429
-            </a>
+          {/* Trust strip */}
+          <div className="flex items-center justify-center gap-3 pt-1 text-[10px] text-stone-500 font-medium">
+            <span className="flex items-center gap-1">
+              <CheckCircle2 size={11} className="text-[#C9862b]" />
+              Zero Brokerage
+            </span>
+            <span>·</span>
+            <span className="flex items-center gap-1">
+              <ShieldCheck size={11} className="text-[#C9862b]" />
+              RERA Sanctioned
+            </span>
           </div>
         </form>
 

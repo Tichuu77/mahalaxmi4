@@ -58,19 +58,21 @@ export function UserGuideSection() {
             return (
               <div
                 key={s.step}
-                className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-5 sm:p-6 rounded-2xl bg-white border border-stone-200 shadow-xs hover:shadow-lg transition-all duration-300 relative group flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-2xl font-extrabold text-[#C9862b]/40">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-2xl sm:text-3xl font-black text-[#C9862b]/30 group-hover:text-[#C9862b] transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>
                       {s.step}
                     </span>
-                    <div className="w-9 h-9 rounded-xl bg-[#30534A]/8 flex items-center justify-center">
-                      <Icon size={16} className="text-[#1e3831]" />
+                    <div className="w-10 h-10 rounded-xl bg-[#30534A]/8 flex items-center justify-center">
+                      <Icon size={18} className="text-[#C9862b]" />
                     </div>
                   </div>
-
-                  <h3 className="text-sm sm:text-base font-bold text-stone-900 mb-1 leading-snug">
+                  <h3
+                    className="text-base font-bold text-[#1e3831] mb-2 leading-snug"
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
+                  >
                     {s.title}
                   </h3>
                   <p className="text-xs text-stone-600 leading-relaxed">

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 export default function CallButton() {
   const url = "tel:+919112086429"
@@ -8,7 +8,7 @@ export default function CallButton() {
       <a
         href={url}
         className="relative group block"
-        aria-label="Call Direct Desk"
+        aria-label="Call Direct Desk at +91 9112086429"
       >
         <div className="absolute inset-0 bg-[#C9862b] rounded-full animate-ping opacity-60" />
         <div className="relative w-14 h-14 bg-[#1e3831] border border-[#C9862b]/40 rounded-full flex items-center justify-center shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">

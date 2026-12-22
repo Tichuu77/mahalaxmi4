@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 export default function WhatsappButton() {
   const url = "https://wa.me/919112086429?text=Hi%2C%20I%20am%20interested%20in%20Mahalaxmi%20Nagar%2051%20Anaya%20plots%20(Mouza%20Sumthana).%20Please%20share%20layout%20and%20pricing%20details."

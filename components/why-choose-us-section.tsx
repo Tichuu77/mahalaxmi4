@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Check, ShieldCheck, TrendingUp, Sparkles, Phone, Award, Compass, Lightbulb, Landmark } from "lucide-react"
 
@@ -62,69 +62,49 @@ export function WhyChooseUsSection() {
             className="text-2xl sm:text-4xl font-extrabold text-[#1e3831] leading-tight mb-2"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
-            Why Invest in <span style={{ color: "#C9862b" }}>Mahalaxmi Nagar 51</span>?
+            Why Invest in <span style={{ color: "#C9862b" }}>Mahalaxmi Nagar 51</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600">
-            Nagpur's fastest appreciating residential belt touching the Samruddhi Mahamarg Expressway.
+            Backed by Mahalaxmi Infra&apos;s legacy of 70+ successful projects and 17,000+ satisfied families.
           </p>
         </div>
 
-        {/* 6 Grid Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-10">
+        {/* 6 Feature Advantage Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {reasons.map((r) => {
             const Icon = r.icon
             return (
               <div
                 key={r.title}
-                className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-5 sm:p-6 rounded-2xl bg-white border border-stone-200 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#30534A]/8 flex items-center justify-center">
-                      <Icon size={18} className="text-[#C9862b]" />
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-[#30534A]/8 flex items-center justify-center">
+                      <Icon size={22} className="text-[#C9862b]" />
                     </div>
                     <div className="text-right">
-                      <span className="text-base sm:text-lg font-extrabold text-[#1e3831] block leading-none">
+                      <span className="text-base sm:text-lg font-black text-[#1e3831] block" style={{ fontFamily: "'Poppins', sans-serif" }}>
                         {r.stat}
                       </span>
-                      <span className="text-[10px] text-stone-400 font-bold uppercase">{r.statLabel}</span>
+                      <span className="text-[10px] uppercase font-bold text-stone-400">
+                        {r.statLabel}
+                      </span>
                     </div>
                   </div>
-
-                  <h3 className="text-sm sm:text-base font-bold text-stone-900 mb-1 leading-snug">
+                  <h3
+                    className="text-base font-bold text-[#1e3831] mb-2 leading-snug"
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
+                  >
                     {r.title}
                   </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs text-stone-600 leading-relaxed">
                     {r.description}
                   </p>
-                </div>
-
-                <div className="pt-2 border-t border-stone-100 flex items-center gap-1.5 text-xs font-semibold text-[#1e3831]">
-                  <Check size={13} className="text-[#C9862b]" />
-                  <span>100% Verified</span>
                 </div>
               </div>
             )
           })}
-        </div>
-
-        {/* Quick CTA Banner */}
-        <div className="p-4 sm:p-6 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h4 className="text-sm sm:text-base font-bold text-stone-900 mb-0.5">
-              Looking for a specific plot orientation or corner plot?
-            </h4>
-            <p className="text-xs text-stone-500">
-              Contact Mahalaxmi Infra sales desk at <strong className="text-[#1e3831]">+91 9112086429</strong> for live plot inventory.
-            </p>
-          </div>
-          <a
-            href="tel:+919112086429"
-            className="px-5 py-2.5 rounded-xl bg-[#1e3831] text-white text-xs font-bold hover:bg-[#284a42] transition-colors flex items-center gap-1.5 shrink-0"
-          >
-            <Phone size={13} className="text-[#C9862b]" />
-            Call Sales Desk
-          </a>
         </div>
 
       </div>

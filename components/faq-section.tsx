@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useCallback } from "react"
 import { ChevronDown, Sparkles, Phone, MessageSquare } from "lucide-react"
@@ -37,7 +37,7 @@ const faqs = [
   {
     id: 7,
     question: "How can I book a free site visit?",
-    answer: "You can connect directly with Mahalaxmi Infra by calling +91 9112086429 or messaging on WhatsApp. Complimentary pickup and drop site visits are arranged 7 days a week across Nagpur.",
+    answer: "You can connect directly with representative Pankaj Takote by calling +91 9112086429 or messaging on WhatsApp. Complimentary pickup and drop site visits are arranged 7 days a week across Nagpur.",
   },
 ]
 
@@ -69,30 +69,32 @@ export function FAQSection() {
           </p>
         </div>
 
-        {/* Clean Accordion List */}
+        {/* Accordion */}
         <div className="space-y-3 mb-10">
-          {faqs.map((faq) => {
-            const isOpen = openId === faq.id
+          {faqs.map((f) => {
+            const isOpen = openId === f.id
             return (
               <div
-                key={faq.id}
-                className="rounded-2xl overflow-hidden bg-white border border-stone-200 transition-all duration-200"
+                key={f.id}
+                className="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-2xs transition-colors"
               >
                 <button
-                  onClick={() => toggle(faq.id)}
-                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer"
+                  onClick={() => toggle(f.id)}
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-stone-50/50 transition-colors"
                 >
-                  <span className={`font-bold text-xs sm:text-sm leading-snug transition-colors ${isOpen ? "text-[#C9862b]" : "text-stone-800"}`}>
-                    {faq.question}
+                  <span className="text-sm sm:text-base font-bold text-[#1e3831]">
+                    {f.question}
                   </span>
-                  <div className={`w-7 h-7 rounded-full bg-stone-100 flex items-center justify-center shrink-0 transition-transform ${isOpen ? "rotate-180 bg-[#1e3831] text-white" : "text-stone-600"}`}>
-                    <ChevronDown size={14} />
+                  <div
+                    className={`w-7 h-7 rounded-full bg-[#30534A]/8 flex items-center justify-center shrink-0 text-[#C9862b] transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                  >
+                    <ChevronDown size={16} />
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-100">
-                    {faq.answer}
+                  <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-stone-100 pt-3">
+                    {f.answer}
                   </div>
                 )}
               </div>
@@ -100,29 +102,25 @@ export function FAQSection() {
           })}
         </div>
 
-        {/* Assistance Card */}
-        <div className="p-4 sm:p-6 rounded-2xl bg-white border border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h4 className="text-sm sm:text-base font-bold text-stone-900 mb-0.5">
-              Still have questions about Mahalaxmi Nagar 51?
-            </h4>
-            <p className="text-xs text-stone-500">
-              Speak directly with Mahalaxmi Infra sales desk (+91 9112086429).
-            </p>
+        {/* Bottom Help Box */}
+        <div className="p-5 sm:p-6 rounded-2xl bg-white border border-stone-200 text-center flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-left">
+            <h4 className="text-sm font-bold text-[#1e3831]">Still have questions?</h4>
+            <p className="text-xs text-stone-500">Speak directly with our official developer sales desk.</p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2">
             <a
               href="tel:+919112086429"
-              className="px-4 py-2.5 rounded-xl bg-[#1e3831] hover:bg-[#284a42] text-white text-xs font-bold transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-[#1e3831] text-white text-xs font-bold hover:bg-[#284a42] transition-colors flex items-center gap-1.5"
             >
               <Phone size={13} className="text-[#C9862b]" />
-              Call Direct
+              Call (+91 9112086429)
             </a>
             <a
-              href="https://wa.me/919112086429?text=Hi%2C%20I%20have%20questions%20about%20Mahalaxmi%20Nagar%2051%20Anaya."
+              href="https://wa.me/919112086429?text=Hi%2C%20I%20have%20a%20question%20regarding%20Mahalaxmi%20Nagar%2051%20Anaya."
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-bold transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold hover:bg-emerald-100 transition-colors flex items-center gap-1.5"
             >
               <MessageSquare size={13} className="text-emerald-600" />
               WhatsApp

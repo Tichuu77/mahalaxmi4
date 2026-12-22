@@ -7,6 +7,24 @@ const TARGETS = { acres: 78, plots: 524, amenities: 30, finance: 90 } as const
 const DURATION = 1800
 const STEPS = 40
 
+const ABOUT_GALLERY = [
+  {
+    src: "/m51-reception.jpeg",
+    alt: "Mahalaxmi Nagar 51 Anaya Welcome Lounge",
+    label: "Welcome Lounge",
+  },
+  {
+    src: "/m51-club-aerial.jpeg",
+    alt: "Signature Clubhouse & Swimming Pool Aerial View",
+    label: "Clubhouse & Pool",
+  },
+  {
+    src: "/m51-clock-tower.jpeg",
+    alt: "Iconic Clock Tower & Main Boulevard",
+    label: "Clock Tower Circle",
+  },
+]
+
 export function AboutSection() {
   const [counters, setCounters] = useState({ acres: 0, plots: 0, amenities: 0, finance: 0 })
   const sectionRef = useRef<HTMLElement>(null)
@@ -17,7 +35,7 @@ export function AboutSection() {
     if (animatedRef.current) return
     animatedRef.current = true
     const interval = DURATION / STEPS
-    let cur = { acres: 0, plots: 0, amenities: 0, finance: 0 }
+    const cur = { acres: 0, plots: 0, amenities: 0, finance: 0 }
     timerRef.current = setInterval(() => {
       cur.acres     = Math.min(cur.acres + TARGETS.acres / STEPS, TARGETS.acres)
       cur.plots     = Math.min(cur.plots + TARGETS.plots / STEPS, TARGETS.plots)
@@ -63,25 +81,49 @@ export function AboutSection() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
 
-          {/* Left Column: Visual Showcase */}
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-stone-200">
-            <img
-              src="/m51-reception.jpeg"
-              alt="Mahalaxmi Nagar 51 Anaya Community"
-              className="w-full h-64 sm:h-[400px] object-cover"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 text-white">
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold tracking-wider uppercase bg-[#C9862b] text-white mb-1">
-                Developer Showcase
-              </span>
-              <h3 className="text-base sm:text-lg font-bold">
-                Grand Reception &amp; Welcome Lounge
-              </h3>
-              <p className="text-xs text-stone-200">
-                Direct booking with Mahalaxmi Infra · Zero Brokerage
-              </p>
+          {/* Left Column: Multi-Image Visual Showcase */}
+          <div className="space-y-3">
+            {/* Featured Image */}
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-stone-200 group">
+              <img
+                src="/m51-entrance-gate.jpeg"
+                alt="Mahalaxmi Nagar 51 Anaya Grand Entrance"
+                className="w-full h-56 sm:h-[300px] object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 text-white">
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold tracking-wider uppercase bg-[#C9862b] text-white mb-1">
+                  Developer Showcase
+                </span>
+                <h3 className="text-base sm:text-lg font-bold">
+                  Mahalaxmi Nagar 51 — Anaya Grand Entrance
+                </h3>
+                <p className="text-xs text-stone-200">
+                  Direct booking with Mahalaxmi Infra · Zero Brokerage
+                </p>
+              </div>
+            </div>
+
+            {/* 3 Additional Township Images */}
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              {ABOUT_GALLERY.map((item) => (
+                <div
+                  key={item.src}
+                  className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-stone-200 group"
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="w-full h-24 sm:h-32 object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 left-2 right-2 text-[10px] sm:text-xs font-bold text-white leading-tight truncate">
+                    {item.label}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 

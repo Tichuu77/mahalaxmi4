@@ -1,20 +1,13 @@
 "use client"
 
-import { useState, useCallback, useRef } from "react"
+import { useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
-import { Phone, Send, Calendar, MessageSquare } from "lucide-react"
-import {
-  normalizePhone10,
-  isBlockedOrFakePhone10,
-  hasSubmittedThisPhone,
-  recordSubmittedPhone,
-  validateFillDuration,
-} from "@/lib/form-protection"
+import { Phone, Send, ShieldCheck, MessageSquare } from "lucide-react"
+import { normalizePhone10, isBlockedOrFakePhone10, recordSubmittedPhone } from "@/lib/form-protection"
 
 type FormState = { name: string; mobile: string; plotCategory: string; visitDate: string }
 const EMPTY_FORM: FormState = { name: "", mobile: "", plotCategory: "Executive Villa Plot (1,130 - 1,500 Sq.Ft)", visitDate: "" }
-const COOLDOWN_MS = 12 * 60 * 60 * 1000
-type SubmitStatus = "idle" | "error" | "rateLimit" | "spam" | "timing" | "phone" | "duplicatePhone"
+type SubmitStatus = "idle" | "error" | "name" | "phone"
 
 export default function ContactSection() {
   const router = useRouter()
@@ -23,77 +16,34 @@ export default function ContactSection() {
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus>("idle")
   const [honeypot, setHoneypot] = useState("")
 
-  const formStartedAtRef = useRef<number | null>(null)
-  const humanRef = useRef(false)
-
-  const markFormStarted = useCallback(() => {
-    if (formStartedAtRef.current === null) formStartedAtRef.current = Date.now()
-  }, [])
-
-  const markHuman = useCallback(() => {
-    humanRef.current = true
-  }, [])
-
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    markFormStarted()
-    markHuman()
     const { name, value } = e.target
     setFormState(prev => ({ ...prev, [name]: value }))
-  }, [markFormStarted, markHuman])
+    setSubmitStatus("idle")
+  }, [])
 
   const handleMobileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    markFormStarted()
-    markHuman()
     const raw = e.target.value.replace(/\D/g, "").slice(0, 10)
     setFormState(prev => ({ ...prev, mobile: raw }))
-  }, [markFormStarted, markHuman])
+    setSubmitStatus("idle")
+  }, [])
 
   const handleSubmit = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    if (typeof window !== "undefined") {
-      const alreadySubmitted = localStorage.getItem("formSubmitted") === "true"
-      const submittedAt = parseInt(localStorage.getItem("formSubmittedAt") || "0", 10)
-      if (alreadySubmitted && Date.now() - submittedAt < COOLDOWN_MS) {
-        setSubmitStatus("rateLimit")
-        return
-      }
-    }
+    if (honeypot.trim() !== "") return
 
-    if (honeypot.trim() !== "") {
-      setSubmitStatus("spam")
+    const { name, mobile, plotCategory, visitDate } = formState
+    const trimmedName = name.trim()
+    if (!trimmedName) {
+      setSubmitStatus("name")
       return
     }
 
-    if (!humanRef.current || !validateFillDuration(formStartedAtRef.current)) {
-      setSubmitStatus("timing")
-      return
-    }
-
-    const name = (formState.name || "").trim()
-    const mobile = (formState.mobile || "").trim()
-    const plotCategory = (formState.plotCategory || "").trim()
-    const visitDate = (formState.visitDate || "").trim()
     const phone10 = normalizePhone10(mobile)
-
-    if (!name || !mobile) {
-      setSubmitStatus("error")
-      return
-    }
-
     if (isBlockedOrFakePhone10(phone10)) {
       setSubmitStatus("phone")
       return
-    }
-
-    if (hasSubmittedThisPhone(phone10)) {
-      setSubmitStatus("duplicatePhone")
-      return
-    }
-
-    if (typeof window !== "undefined") {
-      localStorage.setItem("formSubmitted", "true")
-      localStorage.setItem("formSubmittedAt", String(Date.now()))
     }
 
     setIsSubmitting(true)
@@ -104,19 +54,23 @@ export default function ContactSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
+          name: trimmedName,
           mobile: phone10,
           phone: phone10,
           plotCategory,
           visitDate,
           subject: `New Inquiry: Mahalaxmi Nagar 51 (${plotCategory})`,
-          message: `Project: Mahalaxmi Nagar 51 (Anaya)\nName: ${name}\nMobile: ${phone10}\nPlot Category: ${plotCategory}\nNotes/Date: ${visitDate}`,
+          message: `Project: Mahalaxmi Nagar 51 (Anaya)\nName: ${trimmedName}\nMobile: ${phone10}\nPlot Category: ${plotCategory}\nPreferred Visit Date: ${visitDate || "Not Specified"}\nAssigned Desk: Pankaj Takote (+91 9112086429)`,
         }),
       })
 
       if (res.ok) {
         recordSubmittedPhone(phone10)
-        setFormState(EMPTY_FORM)
+        if (typeof window !== "undefined") {
+          localStorage.setItem("formSubmitted", "true")
+          localStorage.setItem("formSubmittedAt", Date.now().toString())
+          sessionStorage.setItem("hideContactPopupOnce", "true")
+        }
         router.push("/thank-you")
       } else {
         recordSubmittedPhone(phone10)
@@ -127,26 +81,26 @@ export default function ContactSection() {
     } finally {
       setIsSubmitting(false)
     }
-  }, [formState, router, honeypot])
+  }, [formState, honeypot, router])
 
   return (
-    <section id="contact" className="py-14 sm:py-20 bg-white">
+    <section id="contact" className="py-14 sm:py-20 bg-white border-b border-stone-100">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9862b]/15 text-[#a86a1a] text-xs font-bold uppercase tracking-wider mb-2">
-            <Calendar size={12} className="text-[#C9862b]" />
-            DIRECT DEVELOPER BOOKING
+            <ShieldCheck size={12} className="text-[#C9862b]" />
+            DIRECT DEVELOPER DESK
           </div>
           <h2
             className="text-2xl sm:text-4xl font-extrabold text-[#1e3831] leading-tight mb-2"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
-            Schedule a Free Site Visit &amp; <span style={{ color: "#C9862b" }}>Get Cost Sheet</span>
+            Connect with <span style={{ color: "#C9862b" }}>Mahalaxmi Infra</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-600">
-            Direct developer sales desk with zero brokerage and transparent plot pricing.
+            Book a complimentary site visit, request pricing sheets, or check bank loan eligibility.
           </p>
         </div>
 
@@ -218,129 +172,143 @@ export default function ContactSection() {
             </div>
           </div>
 
-          {/* Right: Clean Inquiry Form */}
-          <div className="rounded-2xl p-6 sm:p-8 bg-white border border-stone-200 shadow-sm">
-            <h3 className="text-lg font-bold text-stone-900 mb-1">
-              Request Anaya Layout &amp; Pricing Breakdown
+          {/* Right: Lead Capture Form */}
+          <div className="rounded-2xl p-6 sm:p-8 bg-white border border-stone-200 shadow-md">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#1e3831] mb-1">
+              Request Project Brochure &amp; Price Breakdown
             </h3>
-            <p className="text-xs text-stone-500 mb-5">
-              Fill in your details to receive the official masterplan PDF and price sheet.
+            <p className="text-xs text-stone-500 mb-6">
+              Enter your details to receive the high-resolution master layout and payment plan.
             </p>
 
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-4"
-              onPointerDownCapture={markHuman}
-              onKeyDownCapture={markHuman}
-              onFocusCapture={markHuman}
-            >
-              {/* Honeypot */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Honeypot field for bot mitigation */}
               <input
                 type="text"
                 name="b_phone"
-                tabIndex={-1}
-                autoComplete="new-password"
                 value={honeypot}
                 onChange={(e) => setHoneypot(e.target.value)}
-                style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }}
-                aria-hidden="true"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
               />
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="name" className="block text-xs font-bold text-stone-700 uppercase mb-1">
-                    Your Full Name <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formState.name}
-                    onChange={handleChange}
-                    required
-                    placeholder="e.g. Rahul Sharma"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-stone-900 text-sm focus:border-[#C9862b] focus:bg-white focus:outline-none transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="mobile" className="block text-xs font-bold text-stone-700 uppercase mb-1">
-                    Mobile Number <span className="text-red-500">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="mobile"
-                    name="mobile"
-                    value={formState.mobile}
-                    onChange={handleMobileChange}
-                    required
-                    placeholder="+91 9XXXXXXXXX"
-                    maxLength={10}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-stone-900 text-sm focus:border-[#C9862b] focus:bg-white focus:outline-none transition-colors"
-                  />
-                </div>
-              </div>
-
+              {/* Full Name */}
               <div>
-                <label htmlFor="plotCategory" className="block text-xs font-bold text-stone-700 uppercase mb-1">
-                  Interested Plot Size
-                </label>
-                <select
-                  id="plotCategory"
-                  name="plotCategory"
-                  value={formState.plotCategory}
-                  onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-stone-900 text-sm focus:border-[#C9862b] focus:bg-white focus:outline-none transition-colors"
-                >
-                  <option value="Executive Villa Plot (1,130 - 1,500 Sq.Ft)">Executive Villa Plot (1,130 - 1,500 Sq.Ft)</option>
-                  <option value="Premium Boulevard Plot (1,800 - 2,500 Sq.Ft)">Premium Boulevard Plot (1,800 - 2,500 Sq.Ft)</option>
-                  <option value="Clubhouse Enclave Plot (1,500 - 2,200 Sq.Ft)">Clubhouse Enclave Plot (1,500 - 2,200 Sq.Ft)</option>
-                  <option value="Royal Estate Corner Plot (3,000 - 5,000 Sq.Ft)">Royal Estate Corner Plot (3,000 - 5,000 Sq.Ft)</option>
-                  <option value="Site Visit / General Consultation">General Site Visit &amp; Consultation</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="visitDate" className="block text-xs font-bold text-stone-700 uppercase mb-1">
-                  Preferred Visit Date / Message (Optional)
+                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
+                  Full Name *
                 </label>
                 <input
                   type="text"
-                  id="visitDate"
-                  name="visitDate"
-                  value={formState.visitDate}
+                  name="name"
+                  required
+                  placeholder="e.g. Ramesh Sharma"
+                  value={formState.name}
                   onChange={handleChange}
-                  placeholder="e.g. This Sunday morning or looking for East Facing"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 text-stone-900 text-sm focus:border-[#C9862b] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all"
                 />
               </div>
 
-              {submitStatus === "error" && (
-                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600">
-                  Please fill in your name and a valid 10-digit mobile number.
+              {/* Mobile Number */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
+                  10-Digit Mobile Number *
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-500">
+                    +91
+                  </span>
+                  <input
+                    type="tel"
+                    name="mobile"
+                    required
+                    maxLength={10}
+                    placeholder="98765 43210"
+                    value={formState.mobile}
+                    onChange={handleMobileChange}
+                    className="w-full pl-12 pr-4 py-2.5 rounded-xl border border-stone-300 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all"
+                  />
+                </div>
+              </div>
+
+              {/* Plot Tier Selection */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
+                  Interested Plot Category
+                </label>
+                <select
+                  name="plotCategory"
+                  value={formState.plotCategory}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all bg-white"
+                >
+                  <option value="Executive Villa Plot (1,130 - 1,500 Sq.Ft)">
+                    Executive Villa Plot (1,130 – 1,500 Sq.Ft)
+                  </option>
+                  <option value="Premium Boulevard Plot (1,800 - 2,500 Sq.Ft)">
+                    Premium Boulevard Plot (1,800 – 2,500 Sq.Ft)
+                  </option>
+                  <option value="Clubhouse Enclave Plot (1,500 - 2,200 Sq.Ft)">
+                    Clubhouse Enclave Plot (1,500 – 2,200 Sq.Ft)
+                  </option>
+                  <option value="Royal Estate Corner Plot (3,000 - 5,000 Sq.Ft)">
+                    Royal Estate Corner Plot (3,000 – 5,000 Sq.Ft)
+                  </option>
+                </select>
+              </div>
+
+              {/* Visit Date */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1">
+                  Preferred Visit Date (Optional)
+                </label>
+                <input
+                  type="date"
+                  name="visitDate"
+                  value={formState.visitDate}
+                  onChange={handleChange}
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-[#C9862b] focus:ring-1 focus:ring-[#C9862b] text-xs sm:text-sm outline-hidden transition-all bg-white"
+                />
+              </div>
+
+              {/* Status alerts */}
+              {submitStatus === "name" && (
+                <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs">
+                  Please enter your full name.
                 </div>
               )}
               {submitStatus === "phone" && (
-                <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-600">
-                  Please enter a valid 10-digit mobile number.
+                <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs">
+                  Please enter a valid 10-digit Indian mobile number.
                 </div>
               )}
-              {submitStatus === "duplicatePhone" && (
-                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-700">
-                  We already received an inquiry for this number. Our sales desk will call you shortly.
+              {submitStatus === "error" && (
+                <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs">
+                  Submission failed. Please call our sales desk directly.
                 </div>
               )}
 
+              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#1e3831] hover:bg-[#284a42] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
+                className="w-full py-3.5 rounded-xl text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                style={{
+                  background: "linear-gradient(135deg, #C9862b 0%, #a86a1a 100%)",
+                }}
               >
-                {isSubmitting ? "Submitting Request…" : <>Request Instant Layout &amp; Price Sheet <Send size={14} className="text-[#C9862b]" /></>}
+                {isSubmitting ? (
+                  <span>Submitting Inquiry...</span>
+                ) : (
+                  <>
+                    <Send size={14} />
+                    <span>Send Inquiry &amp; Get Price List</span>
+                  </>
+                )}
               </button>
 
-              <p className="text-[11px] text-stone-400 text-center">
-                🔒 Direct developer agreement · Zero brokerage · Prompt response
+              <p className="text-[10px] text-stone-400 text-center">
+                Your data is strictly confidential. Zero spam guarantee.
               </p>
             </form>
           </div>

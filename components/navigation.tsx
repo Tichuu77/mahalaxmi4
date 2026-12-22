@@ -1,44 +1,13 @@
-"use client"
+﻿"use client"
 
-import { useState, useCallback, memo } from "react"
-import { Menu, X, Phone, ShieldCheck, Calendar } from "lucide-react"
+import { Phone, ShieldCheck, Calendar } from "lucide-react"
 import Link from "next/link"
 
-const navLinks = [
-  { href: "#about",         label: "About"         },
-  { href: "#projects",      label: "Plots"         },
-  { href: "#amenities",     label: "Amenities"     },
-  { href: "#location",      label: "Location"      },
-  { href: "#gallery",       label: "Gallery"       },
-  { href: "#why-choose-us", label: "Why Invest"    },
-  { href: "#contact",       label: "Contact"       },
-]
-
-const DesktopLinks = memo(() => (
-  <div className="hidden lg:flex items-center gap-6">
-    {navLinks.map((link) => (
-      <a
-        key={link.href}
-        href={link.href}
-        className="text-stone-700 hover:text-[#C9862b] transition-colors text-xs font-semibold tracking-wider uppercase whitespace-nowrap py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#C9862b] hover:after:w-full after:transition-all after:duration-200"
-        style={{ fontFamily: "'Poppins', sans-serif" }}
-      >
-        {link.label}
-      </a>
-    ))}
-  </div>
-))
-DesktopLinks.displayName = "DesktopLinks"
-
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false)
-
-  const toggle    = useCallback(() => setIsOpen(p => !p), [])
-  const closeMenu = useCallback(() => setIsOpen(false), [])
-
   return (
-    <header className="fixed top-0 w-full bg-white/95 backdrop-blur-md z-40 border-b border-stone-200/80 transition-all">
-      {/* Sleek top micro bar */}
+    <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
+
+      {/* Top micro bar */}
       <div className="bg-[#1e3831] text-white text-[11px] py-1.5 px-4 sm:px-8 flex justify-between items-center border-b border-[#C9862b]/20">
         <div className="flex items-center gap-2 truncate">
           <ShieldCheck size={13} className="text-[#C9862b] shrink-0" />
@@ -51,7 +20,7 @@ export function Navigation() {
           </span>
         </div>
         <div className="flex items-center gap-3 shrink-0">
-          <span className="text-[10px] text-white/70 hidden md:inline">Direct Sales Desk</span>
+          <span className="text-[10px] text-white/70 hidden md:inline">Sales Desk: Pankaj Takote</span>
           <a
             href="tel:+919112086429"
             className="flex items-center gap-1 font-bold text-[#C9862b] hover:text-white transition-colors whitespace-nowrap"
@@ -68,92 +37,51 @@ export function Navigation() {
           {/* Logo & Brand Identity */}
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
             <img
-              src="/Mahalaxmi Infra new Logo.png"
+              src="/Malaxmi-Final-Logo.-2png.png"
               alt="Mahalaxmi Infra Logo"
-              className="w-9 h-9 sm:w-11 sm:h-11 object-contain transition-transform group-hover:scale-105"
-              fetchPriority="high"
-              decoding="sync"
-              width={44}
-              height={44}
+              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              width={48}
+              height={48}
             />
             <div className="flex flex-col">
               <span
+                className="text-base sm:text-lg font-black tracking-tight text-[#1e3831] leading-none"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
-                className="font-extrabold text-[#1e3831] text-sm sm:text-base tracking-tight leading-tight group-hover:text-[#C9862b] transition-colors whitespace-nowrap"
               >
-                MAHALAXMI NAGAR 51
+                MAHALAXMI INFRA
               </span>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="text-[9px] font-bold tracking-widest text-[#C9862b] uppercase">
-                  ANAYA TOWNSHIP
-                </span>
-                <span className="text-[8px] bg-[#30534A]/10 text-[#30534A] px-1.5 py-0.5 rounded font-semibold">
-                  78 Acres
-                </span>
-              </div>
+              <span className="text-[9px] sm:text-[10px] font-bold text-[#C9862b] tracking-wider uppercase mt-0.5">
+                Mahalaxmi Nagar 51 · Anaya
+              </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <DesktopLinks />
+          {/* Right Action Buttons (Menus removed as requested) */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <a
+              href="tel:+919112086429"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:border-[#C9862b] text-[#1e3831] font-bold text-xs transition-colors"
+              aria-label="Call Sales Desk"
+            >
+              <Phone size={13} className="text-[#C9862b]" />
+              <span className="hidden sm:inline">+91 9112086429</span>
+              <span className="sm:hidden">Call</span>
+            </a>
 
-          {/* Desktop Right Action */}
-          <div className="hidden lg:flex items-center gap-3">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs font-bold tracking-wide transition-all shadow-sm hover:shadow-md active:scale-95 cursor-pointer"
+              className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-lg flex items-center gap-1.5 active:scale-95"
               style={{
-                background: "linear-gradient(135deg, #1e3831 0%, #294c42 100%)",
-                border: "1px solid rgba(201,134,43,0.3)",
+                background: "linear-gradient(135deg, #C9862b 0%, #a86a1a 100%)",
+                fontFamily: "'Poppins', sans-serif",
               }}
             >
-              <Calendar size={13} className="text-[#C9862b]" />
-              <span>Schedule Visit</span>
+              <Calendar size={13} />
+              <span>Book Site Visit</span>
             </a>
           </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            onClick={toggle}
-            className="lg:hidden p-2 text-stone-700 hover:text-[#C9862b] transition-colors"
-            aria-label="Toggle navigation menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
-
-        {/* Mobile Dropdown Menu */}
-        {isOpen && (
-          <div className="lg:hidden py-4 border-t border-stone-200/80 space-y-2 animate-in fade-in slide-in-from-top-2 duration-200">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={closeMenu}
-                className="block px-3 py-2 text-stone-800 hover:text-[#C9862b] hover:bg-stone-50 rounded-lg text-sm font-semibold transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="pt-2 border-t border-stone-100 flex flex-col gap-2">
-              <a
-                href="tel:+919112086429"
-                className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#30534A]/8 text-[#1e3831] text-xs font-bold"
-              >
-                <Phone size={14} className="text-[#C9862b]" />
-                <span>Call +91 9112086429</span>
-              </a>
-              <a
-                href="#contact"
-                onClick={closeMenu}
-                className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#1e3831] text-white text-xs font-bold shadow-xs"
-              >
-                <Calendar size={14} className="text-[#C9862b]" />
-                <span>Schedule Free Site Visit</span>
-              </a>
-            </div>
-          </div>
-        )}
       </div>
     </header>
   )
